@@ -17,8 +17,8 @@ RUN npm run build
 # ---------- Runtime stage ----------
 FROM nginx:1.27-alpine AS runner
 
-# SPA-aware nginx config
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# SPA-aware nginx config, rendered with env vars (DEEPSEEK_API_KEY) at start
+COPY nginx.conf /etc/nginx/templates/default.conf.template
 
 # Static assets from the builder
 COPY --from=builder /app/dist /usr/share/nginx/html

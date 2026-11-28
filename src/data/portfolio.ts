@@ -6,6 +6,15 @@ export const portfolioData = {
     linkedin: "https://www.linkedin.com/in/harindermaan/",
     github: "https://github.com/hrindrsmaan",
   },
+  // Cal.com event for the "Book a call" section: the part of your booking URL
+  // after cal.com/, e.g. "yourname/30min". Leave empty to hide the section
+  // and the header button.
+  booking: {
+    calLink: "harinder-singh-golljw/15min",
+    title: "Book a call",
+    description:
+      "Pick a time that works for you for a 15-minute chat about a role, a project or anything engineering.",
+  },
 };
 
 export const experienceData = [

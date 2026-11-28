@@ -7,4 +7,7 @@ services:
     container_name: harinder-dev
     ports:
       - "3000:80"
+    environment:
+      # Set in your shell or a .env file next to this compose file.
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
     restart: unless-stopped

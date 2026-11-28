@@ -8,6 +8,7 @@ import Header from "./components/Header/Header";
 import Hero from "./components/Hero/Hero";
 import Experience from "./components/Experience/Experience";
 import Education from "./components/Education/Education";
+import BookCall from "./components/BookCall/BookCall";
 import Footer from "./components/Footer/Footer";
 import { CanonicalUrlManager } from "./hooks/useCanonicalUrl";
 
@@ -27,6 +28,7 @@ function App() {
                 <Hero />
                 <Experience />
                 <Education />
+                <BookCall />
               </>
             }
           />
