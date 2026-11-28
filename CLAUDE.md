@@ -25,6 +25,8 @@ Static single-page portfolio: React 19 + TypeScript + Vite, no backend, no data 
 
 **Content lives in `src/data/`, not in components.** `portfolio.ts` (bio, socials, experience, education) holds plain exported objects/arrays that the section components map over. Copy edits or a new job belong there.
 
+**Ask AI** (`src/components/AskAI/`, `src/lib/askAI.ts`, `src/lib/siteContext.ts`): the system prompt is built from `portfolio.ts` plus `src/data/ai-context.md` (HTML comments stripped). Facts the assistant should know but the page doesn't show go in `ai-context.md`. Requests go to same-origin `/api/chat`, which nginx (prod) or the Vite dev proxy forwards to DeepSeek with `DEEPSEEK_API_KEY` added server-side; never expose the key with a `VITE_` prefix.
+
 **Adding a route requires three edits, not one:** the `<Route>` in `App.tsx`, the `canonicalUrls` map in `src/hooks/useCanonicalUrl.ts` (otherwise the page canonicalizes to the site root), and `sitemap.xml`.
 
 ### Component and styling convention

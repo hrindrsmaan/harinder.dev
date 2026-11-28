@@ -1,4 +1,8 @@
 import { Link } from "react-router-dom";
+import { CalendarIcon } from "lucide-react";
+import AskAI from "../AskAI/AskAI";
+import { Button } from "@/components/ui/button";
+import { portfolioData } from "../../data/portfolio";
 
 const Header = () => {
   return (
@@ -12,6 +16,17 @@ const Header = () => {
         >
           harinder.dev
         </Link>
+        <div className="ml-auto flex items-center gap-2">
+          {portfolioData.booking.calLink && (
+            <Button asChild variant="outline" size="sm">
+              <a href="#book" className="no-underline">
+                <CalendarIcon />
+                Book a call
+              </a>
+            </Button>
+          )}
+          <AskAI />
+        </div>
       </nav>
     </header>
   );
