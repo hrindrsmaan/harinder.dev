@@ -7,7 +7,7 @@ const HISTORY_LIMIT = 10;
 
 /**
  * Streams a DeepSeek reply via the same-origin /api/chat proxy
- * (nginx in production, the Vite proxy in dev). Calls onToken per chunk.
+ * (the Vercel Function in api/chat.ts in production, the Vite proxy in dev). Calls onToken per chunk.
  */
 export async function streamChat(
   history: ChatMessage[],

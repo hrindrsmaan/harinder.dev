@@ -17,7 +17,7 @@ There is no test framework configured — no test runner, no test files. `npm ru
 
 ## Architecture
 
-Static single-page portfolio: React 19 + TypeScript + Vite, no backend, no data fetching beyond one IP lookup. Packaged as an nginx image (`Dockerfile` + `nginx.conf`) for deployment (e.g. to GCP); Nginx provides the SPA fallback rewrite to `index.html`.
+Static single-page portfolio: React 19 + TypeScript + Vite, no backend, no data fetching beyond one IP lookup. Deployed on Vercel: `vercel.json` sets the SPA fallback rewrite to `index.html`, cache and security headers, and `api/chat.ts` is the only Vercel Function. The nginx image (`Dockerfile` + `nginx.conf`) is kept for running locally with Docker and mirrors the same behavior.
 
 `src/App.tsx` is the whole app shell: `Header` + `<Routes>` + `Footer`. One route:
 
@@ -25,7 +25,7 @@ Static single-page portfolio: React 19 + TypeScript + Vite, no backend, no data 
 
 **Content lives in `src/data/`, not in components.** `portfolio.ts` (bio, socials, experience, education) holds plain exported objects/arrays that the section components map over. Copy edits or a new job belong there.
 
-**Ask AI** (`src/components/AskAI/`, `src/lib/askAI.ts`, `src/lib/siteContext.ts`): the system prompt is built from `portfolio.ts` plus `src/data/ai-context.md` (HTML comments stripped). Facts the assistant should know but the page doesn't show go in `ai-context.md`. Requests go to same-origin `/api/chat`, which nginx (prod) or the Vite dev proxy forwards to DeepSeek with `DEEPSEEK_API_KEY` added server-side; never expose the key with a `VITE_` prefix.
+**Ask AI** (`src/components/AskAI/`, `src/lib/askAI.ts`, `src/lib/siteContext.ts`): the system prompt is built from `portfolio.ts` plus `src/data/ai-context.md` (HTML comments stripped). Facts the assistant should know but the page doesn't show go in `ai-context.md`. Requests go to same-origin `/api/chat`, which `api/chat.ts` on Vercel (prod), nginx (Docker) or the Vite dev proxy forwards to DeepSeek with `DEEPSEEK_API_KEY` added server-side; never expose the key with a `VITE_` prefix.
 
 **Adding a route requires three edits, not one:** the `<Route>` in `App.tsx`, the `canonicalUrls` map in `src/hooks/useCanonicalUrl.ts` (otherwise the page canonicalizes to the site root), and `sitemap.xml`.
 
@@ -53,7 +53,7 @@ UI is Tailwind CSS v4 + shadcn/ui. There are no component `.css` files and no CS
 
 ### TypeScript state
 
-`tsconfig.app.json` is `strict` with `noUnusedLocals`/`noUnusedParameters`, so unused variables break `npm run build`. ESLint bans `@ts-nocheck` and `any`, so type new code properly.
+`tsconfig.app.json` (and `tsconfig.api.json` for `api/`) is `strict` with `noUnusedLocals`/`noUnusedParameters`, so unused variables break `npm run build`. ESLint bans `@ts-nocheck` and `any`, so type new code properly.
 
 ### Feature-specific notes
 

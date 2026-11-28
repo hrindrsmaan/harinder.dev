@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => {
       },
     },
     server: {
-      // Mirrors the /api/chat location in nginx.conf for local dev.
+      // Mirrors api/chat.ts (the Vercel Function) for local dev.
       proxy: {
         "/api/chat": {
           target: "https://api.deepseek.com",
