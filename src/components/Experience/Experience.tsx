@@ -8,18 +8,18 @@ import {
 
 const Experience = () => {
   return (
-    <section id="experience" className="border-b-0">
+    <section id="experience">
       <div className="mx-auto max-w-(--max-width) px-8 max-md:px-4">
-        <div className="flex items-baseline justify-between gap-4 border-b pb-5">
+        <div className="flex items-baseline justify-between gap-4 border-b border-foreground pb-5">
           <h2 className="mb-0 text-[clamp(1.625rem,4vw,2.125rem)]">Experience</h2>
         </div>
 
         <div className="flex flex-col">
           {experienceData.map((experience, index) => (
-            <Collapsible key={index} className="group border-b last:border-b-0">
+            <Collapsible key={index} defaultOpen={index === 0} className="group border-b last:border-b-0">
               <CollapsibleTrigger className="flex w-full cursor-pointer items-center gap-6 py-7 text-left font-sans max-md:gap-4 max-md:py-5">
                 <span className="flex flex-1 items-baseline gap-6 max-md:flex-col max-md:gap-1.5">
-                  <span className="w-[200px] shrink-0 font-mono text-[0.825rem] text-muted-foreground max-md:w-auto max-md:text-(length:--fs-xs)">
+                  <span className="w-[200px] shrink-0 text-[0.875rem] text-muted-foreground tabular-nums max-md:w-auto max-md:text-[0.8125rem]">
                     {experience.period}
                   </span>
                   <span className="text-[clamp(0.9375rem,2vw,1.25rem)] text-foreground">
@@ -36,7 +36,7 @@ const Experience = () => {
               </CollapsibleTrigger>
 
               <CollapsibleContent className="pb-8 pl-[224px] max-md:pb-6 max-md:pl-0">
-                <p className="mb-4 font-mono text-(length:--fs-xs) text-muted-foreground">
+                <p className="mb-4 text-[0.875rem] text-muted-foreground">
                   {experience.duration} · {experience.location}
                 </p>
                 <ul className="flex flex-col gap-3 font-sans">

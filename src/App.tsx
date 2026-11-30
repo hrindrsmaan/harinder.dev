@@ -6,7 +6,9 @@ import {
 } from "react-router-dom";
 import Header from "./components/Header/Header";
 import Hero from "./components/Hero/Hero";
+import Work from "./components/Work/Work";
 import Experience from "./components/Experience/Experience";
+import Skills from "./components/Skills/Skills";
 import Education from "./components/Education/Education";
 import BookCall from "./components/BookCall/BookCall";
 import Footer from "./components/Footer/Footer";
@@ -26,7 +28,9 @@ function App() {
               <>
                 <Header />
                 <Hero />
+                <Work />
                 <Experience />
+                <Skills />
                 <Education />
                 <BookCall />
               </>
