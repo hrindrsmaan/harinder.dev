@@ -1,5 +1,8 @@
 export const portfolioData = {
   name: "Harinder Singh",
+  title: "Senior Full Stack Developer",
+  company: "Scotiabank",
+  location: "Toronto, Canada",
   description:
     "8+ years in fintech building customer-facing platforms and GenAI features with React, Next.js, TypeScript, Node.js and Python. I turn user problems and technical bottlenecks into shipped, measurable improvements — and mentor engineers along the way.",
   social: {
@@ -16,6 +19,95 @@ export const portfolioData = {
       "Pick a time that works for you for a 15-minute chat about a role, a project or anything engineering.",
   },
 };
+
+// Hero fact list: short label/value pairs, all drawn from ai-context.md.
+export const factsData = [
+  { label: "Now", value: "Senior Full Stack Developer, Scotiabank" },
+  { label: "Experience", value: "8+ years, banking and insurance" },
+  { label: "Focus", value: "Micro-frontends, BFF services, search, GenAI" },
+  { label: "Based in", value: "Toronto, Canada" },
+];
+
+// "Selected work": shipped systems from ai-context.md. Keep claims to what
+// that file states; no invented metrics.
+export const projectsData = [
+  {
+    title: "Online appointment booking",
+    org: "Scotiabank",
+    description:
+      "A micro-app for booking, modifying and cancelling bank appointments, on the web and inside the Nova mobile app, for signed-in and guest customers, in English and French.",
+    role: "Lead developer. Designed the multi-step booking and modify flows.",
+    stack: ["React 18", "TypeScript", "React Query", "Node.js", "Express", "Zod", "Jest"],
+    url: "",
+  },
+  {
+    title: "Nova Search Transactions service",
+    org: "Scotiabank",
+    description:
+      "A middle service that gives the mobile app one call instead of three by aggregating three APIs owned by other teams, with caching, JWT verification, timeouts, circuit breakers, pagination and keyword search.",
+    role: "Lead developer. Made the architecture decision.",
+    stack: ["Node.js", "TypeScript", "Express", "Redis"],
+    url: "",
+  },
+  {
+    title: "Nova Search Atlas API",
+    org: "Scotiabank",
+    description:
+      "Content search backend: content from Contentful is transformed and indexed in Solr, with Redis caching, feature flags and webhook-driven reindexing.",
+    role: "Lead developer.",
+    stack: ["Contentful", "Solr", "Redis"],
+    url: "",
+  },
+  {
+    title: "Nova Search & Help",
+    org: "Scotiabank",
+    description:
+      "Universal search in the Nova mobile app, with a Next.js front end and an Express backend-for-frontend.",
+    role: "Lead developer.",
+    stack: ["Next.js", "Express", "BFF"],
+    url: "",
+  },
+  {
+    title: "MIDI Road",
+    org: "Independent",
+    description:
+      "An online store for curated MIDI drum kits and music production resources for producers and beatmakers. Built, launched and marketed end to end, from checkout to SEO.",
+    role: "Founder. Engineering, product presentation and marketing.",
+    stack: ["Next.js", "React", "Stripe Checkout", "Google Analytics"],
+    url: "https://midiroad.com",
+  },
+];
+
+export const skillsData = [
+  {
+    group: "Frontend",
+    items: ["React", "Next.js", "TypeScript", "Micro-frontends", "React Query", "Redux Toolkit"],
+  },
+  {
+    group: "Backend",
+    items: ["Node.js", "Express", "Python", "FastAPI", "REST and OpenAPI", "BFF services", "Microservices"],
+  },
+  {
+    group: "Data and search",
+    items: ["PostgreSQL", "MongoDB", "Redis", "Apache Solr", "Contentful"],
+  },
+  {
+    group: "Security",
+    items: ["OAuth 2.0", "OIDC", "JWT and JWKS", "Passport.js"],
+  },
+  {
+    group: "Reliability",
+    items: ["Dynatrace", "Splunk", "Tracing and alerting", "Jest", "React Testing Library", "TDD"],
+  },
+  {
+    group: "Platform",
+    items: ["Docker", "Google Cloud", "Cloud Foundry", "CI/CD", "LaunchDarkly"],
+  },
+  {
+    group: "AI",
+    items: ["GenAI features in customer-facing products"],
+  },
+];
 
 export const experienceData = [
   {

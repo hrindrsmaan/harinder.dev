@@ -26,9 +26,9 @@ const BookCall = () => {
   if (!calLink) return null;
 
   return (
-    <section id="book" className="scroll-mt-20">
+    <section id="book">
       <div className="mx-auto max-w-(--max-width) px-8 max-md:px-4">
-        <div className="border-b pb-5">
+        <div className="border-b border-foreground pb-5">
           <h2 className="mb-2 text-[clamp(1.625rem,4vw,2.125rem)]">{title}</h2>
           <p className="mb-0 max-w-[640px] font-sans text-[1rem] text-muted-foreground">
             {description}

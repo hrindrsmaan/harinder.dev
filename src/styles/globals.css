@@ -27,7 +27,7 @@
   --secondary: #f7f7f7; /* Off-white - raised sections */
   --secondary-foreground: #0d0d0d;
   --muted: #f7f7f7;
-  --muted-foreground: #000000; /* Black - captions/subtitles (same as body text) */
+  --muted-foreground: #595959; /* Graphite - secondary text, 6.3:1 on --background */
   --accent: #f7f7f7; /* shadcn hover fill, NOT the red accent */
   --accent-foreground: #0d0d0d;
   --destructive: #dc2626;
@@ -93,6 +93,26 @@
 
   html {
     @apply font-sans;
+    /* Anchor jumps clear the fixed header. */
+    scroll-padding-top: 5rem;
+    scroll-behavior: smooth;
+    scrollbar-color: var(--input) transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  ::selection {
+    background: var(--highlight);
+    color: var(--primary-foreground);
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
 
   body {
@@ -122,6 +142,8 @@
   a {
     color: var(--foreground);
     text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
 
   a:hover {
@@ -146,7 +168,7 @@
   }
 
   section {
-    padding: 3rem 0;
+    padding: 5rem 0;
     border-bottom: 1px solid var(--border);
   }
 
@@ -156,7 +178,7 @@
 
   @media (max-width: 768px) {
     section {
-      padding: 2rem 0;
+      padding: 3rem 0;
     }
   }
 }
